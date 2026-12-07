@@ -1,0 +1,48 @@
+import express from "express";
+import cors from "cors";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { Server } from "socket.io";
+import { cropDir, dataDir } from "./db.js";
+import authRoutes from "./routes/auth.js";
+import cameraRoutes from "./routes/cameras.js";
+import enrollRoutes from "./routes/enroll.js";
+import detectRoutes from "./routes/detect.js";
+import alertRoutes from "./routes/alerts.js";
+import zoneRoutes from "./routes/zones.js";
+import userRoutes from "./routes/users.js";
+import notificationRoutes from "./routes/notifications.js";
+import reportRoutes from "./routes/reports.js";
+import marketRoutes from "./routes/market.js";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "../..");
+const app = express();
+app.use(cors({ origin: true, credentials: true }));
+app.use(express.json({ limit: "2mb" }));
+app.use("/static", express.static(cropDir));
+app.use("/media", express.static(path.join(dataDir, "media")));
+app.get("/health", (req, res) => res.json({ ok: true, service: "angaza-lite-server" }));
+app.use("/api/auth", authRoutes);
+app.use("/api/cameras", cameraRoutes);
+app.use("/api/enroll", enrollRoutes);
+app.use("/api/detect", detectRoutes);
+app.use("/api/alerts", alertRoutes);
+app.use("/api/zones", zoneRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/market", marketRoutes);
+app.use((error, req, res, next) => {
+if (res.headersSent) return next(error);
+console.error(error);
+return res.status(error.status || 500).json({ error: error.message || "Server error" });
+});
+const server = app.listen(process.env.PORT || 3000, () => {
+console.log(`Angaza Lite server listening on http://localhost:${process.env.PORT || 3000}`);
+});
+const io = new Server(server, { cors: { origin: true, credentials: true } });
+app.set("io", io);
+io.on("connection", (socket) => {
+socket.emit("hello", { message: "Angaza Lite realtime connected" });
+});
+export default app;

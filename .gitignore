@@ -1,0 +1,11 @@
+ai/.venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite3
+.DB_Store
+node_modules/
+data/
+*.onnx

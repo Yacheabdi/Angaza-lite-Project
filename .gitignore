@@ -8,4 +8,5 @@ __pycache__/
 .DB_Store
 node_modules/
 data/
+alerts/
 *.onnx

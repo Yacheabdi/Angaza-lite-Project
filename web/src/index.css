@@ -88,6 +88,12 @@ background: #22c55e; }
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .toolbar input, .toolbar select { background: #0b1426; border: 1px solid #334155; color: #f8fafc; border-radius: 9px; padding: 9px 11px; }
 .zone-svg { width: 100%; aspect-ratio: 16 / 9; background: #050810; border: 1px solid #253553; border-radius: 12px; cursor: crosshair; }
+.zone-svg-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.alert-item.clickable, .clickable-row { cursor: pointer; transition: border-color .15s, background .15s; }
+.alert-item.clickable:hover { border-color: #3b82f6; background: #172554; }
+.clickable-row:hover { background: #172033; }
+.clip-pill { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 600; background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+.clip-pill.ready { background: #14532d; color: #bbf7d0; border-color: #166534; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.8); display: grid; place-items:
 center; padding: 24px; z-index: 20; }
 .modal { background: #111c31; border: 1px solid #334155; border-radius: 14px; padding: 18px; max-width:
